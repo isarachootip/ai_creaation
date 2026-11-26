@@ -8,9 +8,40 @@ const LOGIN_MAX_ATTEMPTS = 5
 const LOGIN_WINDOW_MS = 15 * 60 * 1000
 // Used so unknown emails cost the same bcrypt time as known ones
 const DUMMY_HASH = bcrypt.hashSync("timing-equalizer-not-a-real-password", 10)
+const USE_SECURE_COOKIES = process.env.NODE_ENV === "production"
+const COOKIE_PREFIX = USE_SECURE_COOKIES ? "__Secure-" : ""
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   trustHost: true,
+  cookies: {
+    sessionToken: {
+      name: `${COOKIE_PREFIX}ai-creation-post.session-token`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: USE_SECURE_COOKIES,
+      },
+    },
+    callbackUrl: {
+      name: `${COOKIE_PREFIX}ai-creation-post.callback-url`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: USE_SECURE_COOKIES,
+      },
+    },
+    csrfToken: {
+      name: `${USE_SECURE_COOKIES ? "__Host-" : ""}ai-creation-post.csrf-token`,
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: USE_SECURE_COOKIES,
+      },
+    },
+  },
   providers: [
     CredentialsProvider({
       name: "Credentials",
