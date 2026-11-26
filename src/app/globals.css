@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sheet: var(--sheet);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-primary-ink: var(--primary-ink);
+  --color-team: var(--team);
+  --font-sans: var(--font-hanken), var(--font-noto-thai), var(--font-noto-sc), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-hanken), var(--font-noto-thai), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root,
+[data-theme="dark"],
+.dark {
+  --sheet: #12141c;
+  --surface: #191c26;
+  --surface-elevated: #212532;
+  --foreground: #f1f3f9;
+  --muted: #232736;
+  --muted-foreground: #949db5;
+  --primary: #8b5cf6;
+  --primary-ink: #a78bfa;
+  --primary-foreground: #ffffff;
+  --team: #14b8a6;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-control: rgba(255, 255, 255, 0.14);
+  --neu-dark: rgba(5, 7, 12, 0.78);
+  --neu-light: rgba(255, 255, 255, 0.055);
+  --neu-offset: 4px;
+  --neu-blur: 11px;
+  --mesh-primary: rgba(139, 92, 246, 0.22);
+  --mesh-teal: rgba(20, 184, 166, 0.16);
+  --grain-dot: rgba(255, 255, 255, 0.7);
+  --grain-opacity: 0.035;
+
+  --background: var(--sheet);
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: #212532;
+  --secondary-foreground: #f1f3f9;
+  --accent: rgba(139, 92, 246, 0.16);
+  --accent-foreground: #e9d5ff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #8b5cf6;
+  --chart-1: #8b5cf6;
+  --chart-2: #14b8a6;
+  --chart-3: #a78bfa;
+  --chart-4: #6366f1;
+  --chart-5: #2dd4bf;
+  --radius: 0.75rem;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(139, 92, 246, 0.16);
+  --sidebar-accent-foreground: #e9d5ff;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
+}
+
+[data-theme="light"] {
+  --sheet: #eef0f6;
+  --surface: #e5e8f0;
+  --surface-elevated: #f3f5fa;
+  --foreground: #14161f;
+  --muted: #dce0ec;
+  --muted-foreground: #5b6275;
+  --primary: #6d28d9;
+  --primary-ink: #5b21b6;
+  --primary-foreground: #ffffff;
+  --team: #0d9488;
+  --border: rgba(20, 22, 31, 0.11);
+  --border-control: rgba(20, 22, 31, 0.16);
+  --neu-dark: rgba(163, 173, 198, 0.62);
+  --neu-light: rgba(255, 255, 255, 0.88);
+  --neu-offset: 4px;
+  --neu-blur: 10px;
+  --mesh-primary: rgba(109, 40, 217, 0.14);
+  --mesh-teal: rgba(13, 148, 136, 0.11);
+  --grain-dot: rgba(20, 22, 31, 0.45);
+  --grain-opacity: 0.03;
+
+  --background: var(--sheet);
+  --card: var(--surface-elevated);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: #dce0ec;
+  --secondary-foreground: #14161f;
+  --accent: rgba(109, 40, 217, 0.12);
+  --accent-foreground: #4c1d95;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --input: rgba(20, 22, 31, 0.14);
+  --ring: #6d28d9;
+  --chart-1: #6d28d9;
+  --chart-2: #0d9488;
+  --chart-3: #7c3aed;
+  --chart-4: #4f46e5;
+  --chart-5: #0f766e;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(109, 40, 217, 0.12);
+  --sidebar-accent-foreground: #4c1d95;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background-color: var(--sheet);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes neuShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .neu-raised {
+    background-color: var(--surface);
+    box-shadow:
+      var(--neu-offset) var(--neu-offset) var(--neu-blur) var(--neu-dark),
+      calc(var(--neu-offset) * -1) calc(var(--neu-offset) * -1) var(--neu-blur) var(--neu-light);
+  }
+
+  .neu-lifted {
+    background-color: var(--surface-elevated);
+    box-shadow:
+      6px 6px 16px var(--neu-dark),
+      -6px -6px 16px var(--neu-light);
+  }
+
+  .neu-pressed {
+    background-color: var(--sheet);
+    box-shadow:
+      inset 3px 3px 7px var(--neu-dark),
+      inset -3px -3px 7px var(--neu-light);
+  }
+
+  .neu-flat {
+    background-color: var(--surface);
+    box-shadow:
+      2px 2px 5px var(--neu-dark),
+      -2px -2px 5px var(--neu-light);
+  }
+
+  .neu-tint-primary {
+    background: linear-gradient(135deg, var(--primary), #4f46e5);
+    color: var(--primary-foreground);
+    box-shadow:
+      0 6px 18px -4px rgba(109, 40, 217, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  }
+
+  .neu-tint-teal {
+    background: linear-gradient(135deg, var(--team), #0284c7);
+    color: #ffffff;
+    box-shadow:
+      0 6px 18px -4px rgba(20, 184, 166, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  }
+
+  .neu-mesh-card {
+    background:
+      radial-gradient(120% 100% at 95% 0%, var(--mesh-primary), transparent 60%),
+      radial-gradient(90% 90% at 0% 100%, var(--mesh-teal), transparent 60%),
+      var(--surface);
+  }
+
+  .neu-grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .neu-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
+    background-size: 12px 12px;
+    z-index: -1;
+  }
+
+  .neu-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--surface) 25%,
+      var(--surface-elevated) 50%,
+      var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: neuShimmer 1.8s linear infinite;
+  }
+}
+
+@media (max-width: 639px) {
+  :root,
+  [data-theme="dark"],
+  .dark,
+  [data-theme="light"] {
+    --neu-offset: 2.5px;
+    --neu-blur: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-shimmer {
+    animation: none;
+  }
+  .neu-raised,
+  .neu-lifted {
+    transition: none;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-control);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-ink);
+}
