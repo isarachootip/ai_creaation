@@ -1,6 +1,7 @@
 import React from "react";
 
-export { LANDING_COPY, getDemoPosts } from "./landing-copy";
+export { LANDING_COPY } from "./landing-copy";
+export { HERO_PREVIEW_TABS, getDemoPosts } from "./landing-demo-data";
 
 export type LandingLang = "th" | "en" | "cn";
 
@@ -36,24 +37,43 @@ export interface PlatformStyle {
   icon: React.ReactNode;
 }
 
+export interface HeroPreviewTab {
+  id: "brief" | "generate" | "dispatch";
+  step: string;
+  label: string;
+  headline: string;
+  prompt: string;
+  outputs: Array<{ tag: string; text: string }>;
+  status: string;
+}
+
 export interface LandingCopy {
-  badge: string;
-  heroTitleLine1: string;
-  heroTitleAccent: string;
-  desc: string;
-  ctaStudio: string;
-  ctaGallery: string;
-  demoTag: string;
-  totalPosts: string;
-  platforms: string;
-  success: string;
-  channels: string;
-  latest: string;
+  eyebrow: string;
+  heroLine1: string;
+  heroHighlight: string;
+  heroSubtitle: string;
+  ctaPrimary: string;
+  ctaSecondary: string;
+  previewBadge: string;
+  metricPosts: string;
+  metricChannels: string;
+  metricDispatches: string;
+  supportedLabel: string;
+  workflowEyebrow: string;
+  workflowTitle: string;
+  workflowSubtitle: string;
+  capabilitiesTitle: string;
+  showcaseEyebrow: string;
+  showcaseTitle: string;
+  showcaseAllFilter: string;
+  showcaseEmptyFilter: string;
+  sampleDataPill: string;
   login: string;
   items: string;
-  footerPrefix: string;
-  footerLink: string;
-  footerSuffix: string;
+  footerTagline: string;
+  footerLinksTitle: string;
+  footerStatusLabel: string;
+  footerCopyright: string;
 }
 
 export const PLATFORM_CONFIG: Record<string, PlatformStyle> = {
@@ -78,7 +98,7 @@ export const PLATFORM_CONFIG: Record<string, PlatformStyle> = {
     ),
   },
   TWITTER: {
-    label: "X / Twitter",
+    label: "X",
     bg: "#18181b",
     icon: (
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">

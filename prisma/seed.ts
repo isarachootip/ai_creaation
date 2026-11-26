@@ -1,55 +1,57 @@
-import { prisma } from "../src/lib/prisma"
-import bcrypt from "bcryptjs"
+import { prisma } from "../src/lib/prisma";
+import bcrypt from "bcryptjs";
 
 async function main() {
-  console.log("Seeding database...")
+  console.log("Seeding fresh AI Creation Post database...");
 
-  const passwordHash = await bcrypt.hash("password123", 10)
+  const adminEmail =
+    process.env.SEED_ADMIN_EMAIL || "admin@ai-creation-post.local";
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "ChangeMe123!";
+  const passwordHash = await bcrypt.hash(adminPassword, 10);
 
-  // Upsert the Admin User
   const admin = await prisma.user.upsert({
-    where: { email: "admin@ai-creation-post.local" },
+    where: { email: adminEmail },
     update: {},
     create: {
-      email: "admin@ai-creation-post.local",
-      passwordHash: passwordHash,
-      name: "System Admin",
+      email: adminEmail,
+      passwordHash,
+      name: "Workspace Admin",
       role: "ADMIN",
     },
-  })
-  console.log("Created Admin User:", admin.email)
+  });
+  console.log("Admin user ready:", admin.email);
 
-  // Ensure Admin has a Workspace
-  const workspace = await prisma.workspace.findFirst({
-    where: { ownerId: admin.id }
-  })
+  const existingWorkspace = await prisma.workspace.findFirst({
+    where: { ownerId: admin.id },
+  });
 
-  if (!workspace) {
-    const newWorkspace = await prisma.workspace.create({
+  if (!existingWorkspace) {
+    const workspace = await prisma.workspace.create({
       data: {
-        name: "Main Workspace",
+        name: "AI Creation Studio",
         ownerId: admin.id,
-      }
-    })
+      },
+    });
 
     await prisma.workspaceMember.create({
       data: {
         userId: admin.id,
-        workspaceId: newWorkspace.id,
-      }
-    })
-    console.log("Created default Workspace:", newWorkspace.name)
+        workspaceId: workspace.id,
+        role: "ADMIN",
+      },
+    });
+    console.log("Default workspace created:", workspace.name);
   }
 
-  console.log("Database seeded successfully!")
+  console.log("Database seeded successfully!");
 }
 
 main()
   .then(async () => {
-    await prisma.$disconnect()
+    await prisma.$disconnect();
   })
   .catch(async (e) => {
-    console.error(e)
-    await prisma.$disconnect()
-    process.exit(1)
-  })
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

@@ -8,6 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx tests/run-all.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {

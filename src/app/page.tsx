@@ -5,9 +5,9 @@ import LandingClient from "./LandingClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "AI Creation Post — ผลงานการโพสต์อัตโนมัติ",
+  title: "AI Creation Post — AI-Native Creative Workspace & Publisher",
   description:
-    "ชมผลงานการโพสต์อัตโนมัติไปยังทุก Social Media Channel ด้วยระบบ AI Creation Post Auto-Post System",
+    "วางแผนคอนเทนต์ สร้างแคปชัน ภาพ และวิดีโอด้วย AI พร้อมเผยแพร่อัตโนมัติข้ามทุกแพลตฟอร์มจาก AI Creation Post",
 };
 
 export default async function LandingPage() {
